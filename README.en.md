@@ -7,7 +7,7 @@
 #### From clear requirements to focused execution — save useful skills and install as needed
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-9-10B981?style=for-the-badge)](#-skills)
+[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
@@ -17,7 +17,7 @@
 
 My index of useful AI skills, kept here for easy reference, download, and installation throughout my workflow.
 
-Currently lists **9 entries: 8 individual skills + 1 skill collection**. The individual skills include 2 maintained here and 6 external skills; the two `grill-me` sources are listed separately, and duplicate links to the same repository count only once. `requirement-clarifier` and `editable-diagram-svg` are maintained in this repository with their full companion files. External skills and collections link to their authors or maintainers without copying source; follow their official documentation for installation and updates.
+Currently lists **10 entries: 8 individual skills + 2 skill collections**. The individual skills include 2 maintained here and 6 external skills; the two `grill-me` sources are listed separately, and duplicate links to the same repository count only once. `requirement-clarifier` and `editable-diagram-svg` are maintained in this repository with their full companion files. External skills and collections link to their authors or maintainers without copying source; follow their official documentation for installation and updates.
 
 Skills are structured instruction sets that agents can load. Tools supporting the [Agent Skills](https://agentskills.io) standard can load compatible skills; support for extras such as plugins and hooks depends on the tool and its installation instructions.
 
@@ -25,7 +25,7 @@ Skills are structured instruction sets that agents can load. Tools supporting th
 
 ![Common AI Skill Index — Repository Architecture](./image/repo-architecture.svg)
 
-*This diagram is a real output sample of this repository's [editable-diagram-svg](./editable-diagram-svg/SKILL.md): it extracts the 9 entries and their sources from the README and organizes them as "repository root → three collection groups" in an editable SVG. Generation followed the full workflow — one outline confirmation, a frozen manifest, static validation, an actual render with visual inspection, then atomic publishing. Colors come from the preset allowlist, and text remains editable `text/tspan` rather than converted paths. [Fallback PNG preview](./image/repo-architecture.png).*
+*This diagram is a real output sample of this repository's [editable-diagram-svg](./editable-diagram-svg/SKILL.md): it extracts the 9 entries and their sources from the earlier 9-entry README and organizes them as "repository root → three collection groups" in an editable SVG. Generation followed the full workflow — one outline confirmation, a frozen manifest, static validation, an actual render with visual inspection, then atomic publishing. Colors come from the preset allowlist, and text remains editable `text/tspan` rather than converted paths. [Fallback PNG preview](./image/repo-architecture.png).*
 
 ---
 
@@ -37,6 +37,7 @@ Skills are structured instruction sets that agents can load. Tools supporting th
 | 🔥 [**grill-me (RobMitt)**](#grill-me-robmitt) | Once a plan takes shape: question decisions | Asks one multiple-choice question at a time, resolves decisions and dependencies, then summarizes agreement | [Author's repository](https://github.com/RobMitt/grill-me-skill) · [Raw download](https://raw.githubusercontent.com/RobMitt/grill-me-skill/main/SKILL.md) |
 | 🔍 [**grill-me (zhudan930612)**](#grill-me-zhudan930612) | Plans / documents / content / designs: stress-test | Uses concise instructions to question decision branches and consult existing materials first | [Author's repository](https://github.com/zhudan930612/grill-me) · [Raw download](https://raw.githubusercontent.com/zhudan930612/grill-me/main/SKILL.md) |
 | 🧰 [**mattpocock/skills (engineering collection)**](#mattpocock-skills) | From requirements alignment to implementation, testing, and review | Composable skills for interviews, decision documentation, test-driven development, and bug diagnosis | [Author's repository](https://github.com/mattpocock/skills) · [Skill directory](https://github.com/mattpocock/skills/tree/main/skills) · [Full repository ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip) |
+| ⚡ [**obra/superpowers (agent workflow collection)**](#obra-superpowers) | Full lifecycle: brainstorming, planning, TDD, debugging, and review | Combines composable skills and session bootstrap instructions so agents design, plan, test, and verify systematically | [Author's repository](https://github.com/obra/superpowers) · [Skill directory](https://github.com/obra/superpowers/tree/main/skills) · [Full repository ZIP](https://github.com/obra/superpowers/archive/refs/heads/main.zip) |
 | 🛠️ [**karpathy-guidelines**](#karpathy-guidelines) | Coding / fixes / refactoring: constrain implementation | Surfaces assumptions, favors simplicity and surgical changes, and defines verifiable goals | [Listed repository](https://github.com/multica-ai/andrej-karpathy-skills) · [Raw download](https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md) |
 | 🐴 [**ponytail**](#ponytail) | Coding and review: avoid unnecessary code | Reuses existing code and platform features for the smallest complete change | [Author's repository](https://github.com/DietrichGebert/ponytail) · [Raw download](https://raw.githubusercontent.com/DietrichGebert/ponytail/main/skills/ponytail/SKILL.md) |
 | 🧠 [**i-have-adhd**](#-i-have-adhd) | During execution: reduce reading friction | Makes the agent lead with actions, number steps, suppress tangents, and clarify what comes next | [Original repository](https://github.com/ayghri/i-have-adhd) · [Raw download](https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md) |
@@ -49,7 +50,7 @@ Skills are structured instruction sets that agents can load. Tools supporting th
 
 For coding tasks, choose `karpathy-guidelines` to constrain assumptions, scope, and acceptance criteria, or `ponytail` to emphasize reuse and the smallest complete implementation. Their principles overlap; there is no need to enable both just to stack instructions.
 
-For more specific engineering steps, choose from `mattpocock/skills`: `grill-with-docs` for alignment and decision records, `tdd` for test-driven implementation, or `diagnosing-bugs` for diagnosis. There is no need to activate the entire collection.
+For more specific engineering steps, choose from `mattpocock/skills`: `grill-with-docs` for alignment and decision records, `tdd` for test-driven implementation, or `diagnosing-bugs` for diagnosis. There is no need to activate the entire collection. If you want an end-to-end engineering methodology covering brainstorming, isolated worktrees, step-by-step plans, TDD, systematic debugging, code review, and branch completion, enable `obra/superpowers` on its own — it relies on strong session-bootstrap and workflow rules, so avoid stacking it with `mattpocock/skills` or overlapping coding constraints.
 
 For a talk, report, or launch presentation, use `guizang-ppt-skill` to turn the confirmed content into a web slide deck. When the result is a structure — architecture, flow, hierarchy, or comparison — use `editable-diagram-svg` to produce an editable SVG; it presents a full outline for a single confirmation before drawing.
 
@@ -107,6 +108,17 @@ Before first using the engineering skills, follow the upstream setup-matt-pocock
 Upstream provides plugin installation and editable-file installation; **choose one per agent**. Before first using engineering skills, run `/setup-matt-pocock-skills` in the target project to confirm issue tracking, triage labels, and documentation locations.
 
 → [Official installation guide](https://github.com/mattpocock/skills#installation-30-second-setup) · [Skill directory](https://github.com/mattpocock/skills/tree/main/skills) · [Full repository ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip)
+
+### obra/superpowers (workflow collection / plugin)
+
+```text
+Help me install Superpowers from https://github.com/obra/superpowers.
+Read README.md first, find the official installation instructions for my current tool (such as Claude Code, Codex, Cursor, GitHub Copilot CLI, or Gemini CLI), and confirm the plugin or package steps with me before installing. Do not copy a single SKILL.md alone.
+```
+
+`superpowers` provides harness-specific plugin or extension installation methods across tools (such as Claude Code, Codex, Cursor, GitHub Copilot CLI, Gemini CLI, and OpenCode) and usually injects the `using-superpowers` bootstrap at session start. Install it separately for each tool you use according to the official guide.
+
+→ [Official installation guide](https://github.com/obra/superpowers#installation) · [Skill directory](https://github.com/obra/superpowers/tree/main/skills) · [Full repository ZIP](https://github.com/obra/superpowers/archive/refs/heads/main.zip)
 
 ### karpathy-guidelines (andrej-karpathy-skills)
 
@@ -303,6 +315,58 @@ These are separate task entry points, not a script to run in order. The collecti
 - Expecting identical commands, interactions, and automatic updates in every tool
 
 → [Author: Matt Pocock](https://github.com/mattpocock) · [Source repository](https://github.com/mattpocock/skills) · [Skill directory](https://github.com/mattpocock/skills/tree/main/skills) · [Installation guide](https://github.com/mattpocock/skills#installation-30-second-setup)
+
+---
+
+<a id="obra-superpowers"></a>
+
+### ⚡ obra/superpowers (agent workflow collection)
+
+> *Think through the design and plan first, then deliver with red/green TDD, subagent execution, and verification.*
+
+**More than a loose folder of skills, this is a full software development methodology for coding agents.** It ships 15 composable skills plus a session bootstrap (`using-superpowers`) so an agent does not jump straight into coding; instead, it guides the session from brainstorming and design sign-off through isolated worktrees, bite-sized implementation plans, TDD, code review, and final verification.
+
+**Core workflow and skills**
+
+| Skill | Workflow role | Source |
+|---|---|---|
+| `using-superpowers` | Session bootstrap requiring the agent to check and invoke matching skills before acting | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md) |
+| `brainstorming` | Explores intent through questions and writes a confirmed design before building | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) |
+| `using-git-worktrees` | Creates an isolated git worktree branch and verifies a clean test baseline | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md) |
+| `writing-plans` | Breaks an approved design into bite-sized (2–5 minute) implementation tasks | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) |
+| `subagent-driven-development` | Dispatches a fresh subagent per task with two-stage spec and code quality reviews | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) |
+| `executing-plans` | Runs plan tasks inline in the current session with an end-of-branch review | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) |
+| `test-driven-development` | Enforces RED-GREEN-REFACTOR: failing test first, minimal code, then refactor | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) |
+| `systematic-debugging` | Four-phase root-cause investigation before attempting fixes | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) |
+| `requesting-code-review` | Checks work against the plan between tasks and blocks on critical issues | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md) |
+| `verification-before-completion` | Requires running verification commands and checking output before claiming done | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) |
+| `finishing-a-development-branch` | Verifies tests and presents merge, PR, keep, or discard options at completion | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md) |
+
+The repository also includes `dispatching-parallel-agents`, `receiving-code-review`, `writing-skills`, and `diagnosing-superpowers` (for investigating sessions where skills misbehaved or were skipped).
+
+**How to trigger**
+
+Once installed as a plugin for your tool, `using-superpowers` runs automatically at session start and triggers relevant skills by context. You can also invoke or troubleshoot workflows explicitly, for example:
+
+```text
+Use brainstorming to design this feature before coding
+Follow systematic-debugging to find the root cause of this test failure
+figure out what went wrong with superpowers in this session
+```
+
+**Good for**
+
+- Enforcing a consistent engineering lifecycle: design approval, planning, TDD, and verification
+- Medium-to-large features or autonomous multi-step / subagent-driven implementation
+- Keeping workflow discipline active across the whole session without manual reminders
+
+**Not good for**
+
+- Tiny one-line edits or quick Q&A where a full design-and-plan cycle is overkill
+- Copying a single `SKILL.md` while expecting plugin hooks, auto-triggering, and subagent tooling
+- Stacking multiple opinionated workflow collections together without resolving overlapping rules
+
+→ [Author: Jesse Vincent (obra)](https://github.com/obra) · [Source repository](https://github.com/obra/superpowers) · [Skill directory](https://github.com/obra/superpowers/tree/main/skills) · [Installation guide](https://github.com/obra/superpowers#installation)
 
 ---
 

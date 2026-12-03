@@ -7,7 +7,7 @@
 #### 从需求澄清到专注执行，记录常用 Skill，按需安装
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-9-10B981?style=for-the-badge)](#-skills)
+[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
@@ -17,7 +17,7 @@
 
 这是我的常用 AI Skill 索引，用来记录、下载和安装工作流里用得上的 Skill，也分享给有需要的人。
 
-目前收录 **9 个条目：8 个单项 Skill + 1 个 Skill 合集**。单项中有 2 个由本仓库维护、6 个来自外部；两个 `grill-me` 来源分别列出，同一仓库的重复链接不重复收录。本仓库维护 `requirement-clarifier` 和 `editable-diagram-svg` 两个 Skill 的完整文件；外部 Skill 和合集保留作者或维护者链接，不复制源码，安装与更新以其官方文档为准。
+目前收录 **10 个条目：8 个单项 Skill + 2 个 Skill 合集**。单项中有 2 个由本仓库维护、6 个来自外部；两个 `grill-me` 来源分别列出，同一仓库的重复链接不重复收录。本仓库维护 `requirement-clarifier` 和 `editable-diagram-svg` 两个 Skill 的完整文件；外部 Skill 和合集保留作者或维护者链接，不复制源码，安装与更新以其官方文档为准。
 
 Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https://agentskills.io) 标准的工具可以加载兼容的 Skill；插件、钩子等额外能力是否可用，需查看对应工具的安装说明。
 
@@ -25,7 +25,7 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 
 ![常用 AI Skill 索引 · 仓库架构](./image/repo-architecture.svg)
 
-*本图由本仓库的 [editable-diagram-svg](./editable-diagram-svg/SKILL.md) 生成，也是这个 Skill 的实际产出示例：从 README 提取 9 个条目与来源关系，按「仓库根 → 三组收录」组织成可编辑 SVG。生成遵循其完整流程——一次提纲确认、冻结清单、静态校验、实际渲染目视后发布；配色取自预设白名单，文字仍是 `text/tspan`，改字改色可直接在源码里完成。[备用的 PNG 展示副本](./image/repo-architecture.png)。*
+*本图由本仓库的 [editable-diagram-svg](./editable-diagram-svg/SKILL.md) 生成，也是这个 Skill 的实际产出示例：从此前收录 9 个条目版本的 README 提取条目与来源关系，按「仓库根 → 三组收录」组织成可编辑 SVG。生成遵循其完整流程——一次提纲确认、冻结清单、静态校验、实际渲染目视后发布；配色取自预设白名单，文字仍是 `text/tspan`，改字改色可直接在源码里完成。[备用的 PNG 展示副本](./image/repo-architecture.png)。*
 
 ---
 
@@ -37,6 +37,7 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 | 🔥 [**grill-me（RobMitt 版）**](#grill-me-robmitt) | 方案成形后：逐项追问 | 一次一个选择题，逐个厘清设计决策与依赖，最后汇总共识 | [作者仓库](https://github.com/RobMitt/grill-me-skill) · [原文下载](https://raw.githubusercontent.com/RobMitt/grill-me-skill/main/SKILL.md) |
 | 🔍 [**grill-me（zhudan930612 版）**](#grill-me-zhudan930612) | 方案 / 文档 / 内容 / 设计：压力测试 | 用精简指令持续追问，优先查阅已有材料，逐个解决决策分支 | [作者仓库](https://github.com/zhudan930612/grill-me) · [原文下载](https://raw.githubusercontent.com/zhudan930612/grill-me/main/SKILL.md) |
 | 🧰 [**mattpocock/skills（工程 Skill 合集）**](#mattpocock-skills) | 从需求对齐到实现、测试和审查 | 按需组合访谈、决策文档、测试驱动开发和故障诊断等 Skill | [作者仓库](https://github.com/mattpocock/skills) · [Skill 目录](https://github.com/mattpocock/skills/tree/main/skills) · [完整仓库 ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip) |
+| ⚡ [**obra/superpowers（Agent 开发工作流合集）**](#obra-superpowers) | 从头脑风暴、规划到 TDD 实现、调试与审查的完整流程 | 用可组合 Skill 与会话引导机制驱动 Agent 按规范完成设计、规划、测试与交付 | [作者仓库](https://github.com/obra/superpowers) · [Skill 目录](https://github.com/obra/superpowers/tree/main/skills) · [完整仓库 ZIP](https://github.com/obra/superpowers/archive/refs/heads/main.zip) |
 | 🛠️ [**karpathy-guidelines（编码准则）**](#karpathy-guidelines) | 编码 / 修复 / 重构：约束实现 | 显式说明假设、保持简单、精准修改，以可验证的目标推进 | [收录仓库](https://github.com/multica-ai/andrej-karpathy-skills) · [原文下载](https://raw.githubusercontent.com/multica-ai/andrej-karpathy-skills/main/skills/karpathy-guidelines/SKILL.md) |
 | 🐴 [**ponytail（极简实现）**](#ponytail) | 编码与审查：减少不必要代码 | 优先复用现有代码和平台能力，用最小但完整的改动解决任务 | [作者仓库](https://github.com/DietrichGebert/ponytail) · [原文下载](https://raw.githubusercontent.com/DietrichGebert/ponytail/main/skills/ponytail/SKILL.md) |
 | 🧠 [**i-have-adhd（专注输出）**](#-i-have-adhd专注输出) | 执行中：降低阅读负担 | 让 Agent 先给行动、分步表达、减少岔题，明确下一步 | [原作者仓库](https://github.com/ayghri/i-have-adhd) · [原文下载](https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md) |
@@ -49,7 +50,7 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 
 编码任务可选用 `karpathy-guidelines` 约束假设、修改范围和验收，或用 `ponytail` 强调复用与最小完整实现。两者理念有重叠，不需要为了叠加而全部启用。
 
-需要更细的工程步骤时，可以从 `mattpocock/skills` 合集中按需选用 `grill-with-docs` 对齐需求并记录决策、`tdd` 测试驱动实现、`diagnosing-bugs` 诊断故障，不必整套启用。
+需要更细的工程步骤时，可以从 `mattpocock/skills` 合集中按需选用 `grill-with-docs` 对齐需求并记录决策、`tdd` 测试驱动实现、`diagnosing-bugs` 诊断故障，不必整套启用。如果希望由一套更完整的工程方法论贯穿需求构思、隔离分支、分步计划、TDD、系统化调试到代码审查与分支收尾，可以单独启用 `obra/superpowers`；它带有较强的会话启动引导与流程约束，不建议与 `mattpocock/skills` 或同类编码准则同时叠加触发。
 
 需要把结果用于分享、汇报或发布时，可以用 `guizang-ppt-skill` 把确认后的内容做成网页 PPT；需要把架构、流程或层级关系画成可编辑矢量图时，用 `editable-diagram-svg` 生成 SVG——它在出图前会先给一份完整提纲，让你一次确认再生成。
 
@@ -107,6 +108,17 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 上游同时提供插件安装和可编辑文件安装方式，**同一 Agent 选一种即可**。工程类 Skill 首次使用前，应在目标项目中运行 `/setup-matt-pocock-skills`，确认任务跟踪方式、分诊标签和文档存放位置。
 
 → [官方安装说明](https://github.com/mattpocock/skills#installation-30-second-setup) · [Skill 目录](https://github.com/mattpocock/skills/tree/main/skills) · [完整仓库 ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip)
+
+### obra/superpowers（全流程合集 / 插件）
+
+```text
+帮我从 https://github.com/obra/superpowers 安装 Superpowers。
+请先阅读 README.md 中对应我当前工具（如 Claude Code、Codex、Cursor、GitHub Copilot CLI、Gemini CLI 等）的安装方式，列出具体安装步骤或插件命令，让我确认后再执行；不要只复制单个 SKILL.md。
+```
+
+`superpowers` 按不同 Agent 工具分别提供插件或扩展安装方式（如 Claude Code、Codex、Cursor、GitHub Copilot CLI、Gemini CLI、OpenCode 等），通常会通过会话启动机制自动注入 `using-superpowers` 引导；使用多个工具时需按官方文档分别安装。
+
+→ [官方安装说明](https://github.com/obra/superpowers#installation) · [Skill 目录](https://github.com/obra/superpowers/tree/main/skills) · [完整仓库 ZIP](https://github.com/obra/superpowers/archive/refs/heads/main.zip)
 
 ### karpathy-guidelines（andrej-karpathy-skills）
 
@@ -304,6 +316,58 @@ grill me on this PRD
 - 期待所有工具都支持相同的命令、交互和自动更新方式
 
 → [作者：Matt Pocock](https://github.com/mattpocock) · [源码仓库](https://github.com/mattpocock/skills) · [Skill 目录](https://github.com/mattpocock/skills/tree/main/skills) · [安装说明](https://github.com/mattpocock/skills#installation-30-second-setup)
+
+---
+
+<a id="obra-superpowers"></a>
+
+### ⚡ obra/superpowers（Agent 开发工作流合集）
+
+> *先想清楚、写好设计和计划，再用红绿 TDD、子代理执行和验证流程稳步交付。*
+
+**它不只是一组零散 Skill，而是一套面向编码 Agent 的完整软件开发工作流方法论。** 上游内置 15 个可组合 Skill 与会话启动引导机制（`using-superpowers`），触发后不会立刻直接改代码，而是依次引导头脑风暴确认设计、建立隔离分支、拆解小步实施计划、执行 TDD 与代码审查，并在收尾前强制验证结果。
+
+**核心流程与常用 Skill**
+
+| Skill | 作用环节 | 源文件 |
+|---|---|---|
+| `using-superpowers` | 会话启动引导，要求在回答或动工前先检查并加载匹配的 Skill | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/using-superpowers/SKILL.md) |
+| `brainstorming` | 动工前先通过提问理清需求与设计，形成确认后的方案文档 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) |
+| `using-git-worktrees` | 设计确认后创建隔离的 Git Worktree 分支并确认基线测试通过 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md) |
+| `writing-plans` | 将设计拆成粒度清晰（每步 2–5 分钟）的实施任务与校验步骤 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) |
+| `subagent-driven-development` | 按计划逐任务调度子代理执行，并做规范符合性与代码质量两阶段审查 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) |
+| `executing-plans` | 在当前会话内按计划顺序执行，并在阶段节点做整体审查 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) |
+| `test-driven-development` | 强制执行 RED-GREEN-REFACTOR，先写失败测试再做最小实现 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) |
+| `systematic-debugging` | 四阶段根因定位流程，先复现与追踪根因，再实施修复 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) |
+| `requesting-code-review` | 任务之间按计划做代码审查，按严重度分级并拦截阻塞问题 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md) |
+| `verification-before-completion` | 声明完成、修复或通过前必须运行验证命令并核实输出 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) |
+| `finishing-a-development-branch` | 核验测试后给出合并、提 PR、保留或清理分支的收尾选项 | [SKILL.md](https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md) |
+
+此外仓库还包含 `dispatching-parallel-agents`（并行子代理任务分发）、`receiving-code-review`（严谨核验并回应评审意见）、`writing-skills`（编写与测试 Skill）以及 `diagnosing-superpowers`（排查会话中 Skill 未触发或偏离计划的原因）。
+
+**怎么触发**
+
+按对应工具完成插件安装后，`using-superpowers` 会在会话开始时生效并由 Agent 自动按场景调用对应 Skill；需要排查或显式调用时也可以直接提出，例如：
+
+```text
+请用 brainstorming 先梳理一下这个功能的设计
+请按 systematic-debugging 定位这个测试失败的根因
+figure out what went wrong with superpowers in this session
+```
+
+**适合**
+
+- 希望 Agent 按固定工程纪律推进：先设计确认、再拆计划、TDD 实现并严格验证
+- 适合中大型功能开发或需要多步自治执行、子代理协同的任务
+- 希望在会话全周期持续约束流程，而不是每次手动提醒
+
+**不适合**
+
+- 只想改一两行配置或做简单问答，不希望进入完整设计与多步流程（简单修改可直接说明跳过）
+- 只复制单个 `SKILL.md` 却期待获得完整的插件钩子、自动触发和子代理协作能力
+- 与其他强流程型 Skill 合集同时启用且不作取舍，容易产生规则冲突或上下文负担
+
+→ [作者：Jesse Vincent（obra）](https://github.com/obra) · [源码仓库](https://github.com/obra/superpowers) · [Skill 目录](https://github.com/obra/superpowers/tree/main/skills) · [安装说明](https://github.com/obra/superpowers#installation)
 
 ---
 
