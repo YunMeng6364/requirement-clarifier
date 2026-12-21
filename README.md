@@ -7,7 +7,7 @@
 #### 从需求澄清到专注执行，记录常用 Skill，按需安装
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#-skills)
+[![Skills](https://img.shields.io/badge/Skills-11-10B981?style=for-the-badge)](#-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
@@ -17,7 +17,7 @@
 
 这是我的常用 AI Skill 索引，用来记录、下载和安装工作流里用得上的 Skill，也分享给有需要的人。
 
-目前收录 **10 个条目：8 个单项 Skill + 2 个 Skill 合集**。单项中有 2 个由本仓库维护、6 个来自外部；两个 `grill-me` 来源分别列出，同一仓库的重复链接不重复收录。本仓库维护 `requirement-clarifier` 和 `editable-diagram-svg` 两个 Skill 的完整文件；外部 Skill 和合集保留作者或维护者链接，不复制源码，安装与更新以其官方文档为准。
+目前收录 **11 个条目：9 个单项 Skill + 2 个 Skill 合集**。单项中有 3 个由本仓库维护、6 个来自外部；两个 `grill-me` 来源分别列出，同一仓库的重复链接不重复收录。本仓库维护 `requirement-clarifier`、`prd-reference-generator` 和 `editable-diagram-svg` 三个 Skill 的完整文件；外部 Skill 和合集保留作者或维护者链接，不复制源码，安装与更新以其官方文档为准。
 
 Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https://agentskills.io) 标准的工具可以加载兼容的 Skill；插件、钩子等额外能力是否可用，需查看对应工具的安装说明。
 
@@ -34,6 +34,7 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 | 名字 | 使用环节 | 一句话 | 来源 / 下载 |
 |---|---|---|---|
 | 🎯 [**requirement-clarifier（需求澄清器）**](#-requirement-clarifier需求澄清器) | 开工前：理清需求 | 把模糊的诉求，聊成「目标 / 已确定 / 拿不准 / 产出要求」四段式清晰需求 | [本仓库](./requirement-clarifier/SKILL.md) · [原文下载](https://raw.githubusercontent.com/YunMeng6364/requirement-clarifier/main/requirement-clarifier/SKILL.md) |
+| 📄 [**prd-reference-generator（PRD 参考稿生成器）**](#prd-reference-generator) | 需求落地前：生成参考 PRD 与追问缺口 | 为开发者直出 70~80 分参考 PRD 草稿，并用「需求追问透镜」暴露业务边界、异常与待确认项 | [本仓库](./prd-reference-generator/SKILL.md) · [原文下载](https://raw.githubusercontent.com/YunMeng6364/requirement-clarifier/main/prd-reference-generator/SKILL.md) |
 | 🔥 [**grill-me（RobMitt 版）**](#grill-me-robmitt) | 方案成形后：逐项追问 | 一次一个选择题，逐个厘清设计决策与依赖，最后汇总共识 | [作者仓库](https://github.com/RobMitt/grill-me-skill) · [原文下载](https://raw.githubusercontent.com/RobMitt/grill-me-skill/main/SKILL.md) |
 | 🔍 [**grill-me（zhudan930612 版）**](#grill-me-zhudan930612) | 方案 / 文档 / 内容 / 设计：压力测试 | 用精简指令持续追问，优先查阅已有材料，逐个解决决策分支 | [作者仓库](https://github.com/zhudan930612/grill-me) · [原文下载](https://raw.githubusercontent.com/zhudan930612/grill-me/main/SKILL.md) |
 | 🧰 [**mattpocock/skills（工程 Skill 合集）**](#mattpocock-skills) | 从需求对齐到实现、测试和审查 | 按需组合访谈、决策文档、测试驱动开发和故障诊断等 Skill | [作者仓库](https://github.com/mattpocock/skills) · [Skill 目录](https://github.com/mattpocock/skills/tree/main/skills) · [完整仓库 ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip) |
@@ -46,7 +47,7 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 
 ### 怎么串成工作流
 
-**想法说不清 → 用 `requirement-clarifier` 梳理需求 → 按需选一个 `grill-me` 追问方案、暴露假设 → 把需求和已确认的决策交给执行 Agent。** 如果执行时觉得回复太长、重点难找，再启用 `i-have-adhd` 调整输出方式。这只是按需组合的使用顺序，不是自动编排，也不要求全部启用。
+**想法说不清 → 用 `requirement-clarifier` 梳理需求 → 想为开发直接拉出一份带边界与待确认清单的参考 PRD，可用 `prd-reference-generator` 直出草稿 → 按需选一个 `grill-me` 追问方案、暴露假设 → 把需求和已确认的决策交给执行 Agent。** 如果执行时觉得回复太长、重点难找，再启用 `i-have-adhd` 调整输出方式。这只是按需组合的使用顺序，不是自动编排，也不要求全部启用。
 
 编码任务可选用 `karpathy-guidelines` 约束假设、修改范围和验收，或用 `ponytail` 强调复用与最小完整实现。两者理念有重叠，不需要为了叠加而全部启用。
 
@@ -65,6 +66,16 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 ```
 帮我安装这个 skill：https://github.com/YunMeng6364/requirement-clarifier/tree/main/requirement-clarifier
 ```
+
+### prd-reference-generator
+
+在 Claude Code、Codex 等支持 Agent Skills 的工具里，直接说：
+
+```
+帮我安装这个 skill：https://github.com/YunMeng6364/requirement-clarifier/tree/main/prd-reference-generator
+```
+
+→ [SKILL.md](./prd-reference-generator/SKILL.md)
 
 ### editable-diagram-svg
 
@@ -206,6 +217,47 @@ Skill 是 Agent 可以加载的结构化指令集。支持 [Agent Skills](https:
 - 单纯问事实、闲聊、查资料
 
 → [SKILL.md](./requirement-clarifier/SKILL.md)
+
+---
+
+<a id="prd-reference-generator"></a>
+
+### 📄 prd-reference-generator（PRD 参考稿生成器）
+
+> *"先给开发一份能对照的 70~80 分参考 PRD，再用追问透镜把隐含缺口和待确认项全照出来。"*
+
+**它面向后端、前端和架构开发者：针对具体需求直接生成一份结构清晰、可对照评审的参考 PRD 草稿，不替代产品最终定稿。**
+
+默认直接输出，不先做多轮提问——信息不全时用简单合理的假设补全并在开头集中说明；仅当核心对象和业务目标完全无法判断时，才追问 1~2 个关键问题。所有模型补充的业务规则、异常分支与验收示例统一标注`【参考建议】`，会显著改变业务行为或开发范围的未决问题标注`【待确认】`，明确区分业务决策与研发设计事项。
+
+**「需求追问透镜」与四段固定输出**
+
+成稿前会用「需求追问透镜」系统暴露缺口：先拆解「对象—动作—关系—连接点」，再过一遍 10 个通用扰动维度（空与缺失、合法性、时间与顺序、失败与中断、并发与冲突、权限与可见性、状态变化后的旧数据、撤销与恢复、系统边界、变更成本，只保留实际命中的项），最后做角色走查并给出 2~3 个可验收样例。最终按固定顺序输出：
+1. **参考稿说明 + 关键假设**
+2. **参考 PRD 正文**（按需求规模自动伸缩章节）
+3. **需求追问透镜**（对象关系速览、扰动发现与落点、走查与样例）
+4. **开发者对照摘要**（按「开发前需确认 / 建议补充 / 研发设计事项」分类的对照表）
+
+**怎么触发**
+
+```text
+帮我根据这个需求写一份参考 PRD 草稿
+用 prd-reference-generator 梳理一下这个需求的业务边界和异常场景
+对照这份需求做一次需求评审对照，列出待确认问题
+```
+
+**适合**
+
+- 开发者拿到一句话需求或初步文档，需要快速拉出可评审的参考 PRD，理清异常边界与研发关注点
+- 希望在开发前系统暴露隐含假设、并发/权限/状态流转等易漏细节，并沉淀成产品待确认清单
+- 需要区分哪些要找产品拍板、哪些属于研发内部设计选型
+
+**不适合**
+
+- 用作产品的最终正式业务定稿（补充内容仅作参考，不越界替产品拍板）
+- 需求本身还没有任何核心对象、主场景或目标角色（建议先用 `requirement-clarifier` 聊清）
+
+→ [SKILL.md](./prd-reference-generator/SKILL.md)
 
 ---
 

@@ -7,7 +7,7 @@
 #### From clear requirements to focused execution — save useful skills and install as needed
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-10-10B981?style=for-the-badge)](#-skills)
+[![Skills](https://img.shields.io/badge/Skills-11-10B981?style=for-the-badge)](#-skills)
 [![AgentSkills](https://img.shields.io/badge/AgentSkills-Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square&logo=anthropic&logoColor=white)
@@ -17,7 +17,7 @@
 
 My index of useful AI skills, kept here for easy reference, download, and installation throughout my workflow.
 
-Currently lists **10 entries: 8 individual skills + 2 skill collections**. The individual skills include 2 maintained here and 6 external skills; the two `grill-me` sources are listed separately, and duplicate links to the same repository count only once. `requirement-clarifier` and `editable-diagram-svg` are maintained in this repository with their full companion files. External skills and collections link to their authors or maintainers without copying source; follow their official documentation for installation and updates.
+Currently lists **11 entries: 9 individual skills + 2 skill collections**. The individual skills include 3 maintained here and 6 external skills; the two `grill-me` sources are listed separately, and duplicate links to the same repository count only once. `requirement-clarifier`, `prd-reference-generator`, and `editable-diagram-svg` are maintained in this repository with their full companion files. External skills and collections link to their authors or maintainers without copying source; follow their official documentation for installation and updates.
 
 Skills are structured instruction sets that agents can load. Tools supporting the [Agent Skills](https://agentskills.io) standard can load compatible skills; support for extras such as plugins and hooks depends on the tool and its installation instructions.
 
@@ -34,6 +34,7 @@ Skills are structured instruction sets that agents can load. Tools supporting th
 | Name | Workflow stage | One-liner | Source / Download |
 |---|---|---|---|
 | 🎯 [**requirement-clarifier**](#-requirement-clarifier) | Before starting: clarify requirements | Turns a vague idea into a clear four-part requirement (goal / decided / unsure / deliverables) | [Local skill](./requirement-clarifier/SKILL.md) · [Raw download](https://raw.githubusercontent.com/YunMeng6364/requirement-clarifier/main/requirement-clarifier/SKILL.md) |
+| 📄 [**prd-reference-generator**](#prd-reference-generator) | Before building: draft reference PRD & surface gaps | Generates a 70–80% reference PRD draft for developers and exposes boundaries, edge cases, and open questions via a questioning lens | [Local skill](./prd-reference-generator/SKILL.md) · [Raw download](https://raw.githubusercontent.com/YunMeng6364/requirement-clarifier/main/prd-reference-generator/SKILL.md) |
 | 🔥 [**grill-me (RobMitt)**](#grill-me-robmitt) | Once a plan takes shape: question decisions | Asks one multiple-choice question at a time, resolves decisions and dependencies, then summarizes agreement | [Author's repository](https://github.com/RobMitt/grill-me-skill) · [Raw download](https://raw.githubusercontent.com/RobMitt/grill-me-skill/main/SKILL.md) |
 | 🔍 [**grill-me (zhudan930612)**](#grill-me-zhudan930612) | Plans / documents / content / designs: stress-test | Uses concise instructions to question decision branches and consult existing materials first | [Author's repository](https://github.com/zhudan930612/grill-me) · [Raw download](https://raw.githubusercontent.com/zhudan930612/grill-me/main/SKILL.md) |
 | 🧰 [**mattpocock/skills (engineering collection)**](#mattpocock-skills) | From requirements alignment to implementation, testing, and review | Composable skills for interviews, decision documentation, test-driven development, and bug diagnosis | [Author's repository](https://github.com/mattpocock/skills) · [Skill directory](https://github.com/mattpocock/skills/tree/main/skills) · [Full repository ZIP](https://github.com/mattpocock/skills/archive/refs/heads/main.zip) |
@@ -46,7 +47,7 @@ Skills are structured instruction sets that agents can load. Tools supporting th
 
 ### Putting them together
 
-**Vague idea → clarify it with `requirement-clarifier` → optionally choose one `grill-me` to question the plan and expose assumptions → hand the requirements and confirmed decisions to an execution agent.** If responses during execution feel too long or hard to follow, enable `i-have-adhd` to adjust their presentation. This is a suggested sequence, not automatic orchestration; every step is optional.
+**Vague idea → clarify it with `requirement-clarifier` → if you want a quick developer-oriented reference PRD with edge cases and open questions, generate a draft with `prd-reference-generator` → optionally choose one `grill-me` to question the plan and expose assumptions → hand the requirements and confirmed decisions to an execution agent.** If responses during execution feel too long or hard to follow, enable `i-have-adhd` to adjust their presentation. This is a suggested sequence, not automatic orchestration; every step is optional.
 
 For coding tasks, choose `karpathy-guidelines` to constrain assumptions, scope, and acceptance criteria, or `ponytail` to emphasize reuse and the smallest complete implementation. Their principles overlap; there is no need to enable both just to stack instructions.
 
@@ -65,6 +66,16 @@ In an agent that supports Agent Skills (Claude Code, Codex…), just say:
 ```
 Install this skill: https://github.com/YunMeng6364/requirement-clarifier/tree/main/requirement-clarifier
 ```
+
+### prd-reference-generator
+
+In an agent that supports Agent Skills (Claude Code, Codex…), just say:
+
+```
+Install this skill: https://github.com/YunMeng6364/requirement-clarifier/tree/main/prd-reference-generator
+```
+
+→ [SKILL.md](./prd-reference-generator/SKILL.md)
 
 ### editable-diagram-svg
 
@@ -206,6 +217,47 @@ The biggest failure mode of human–AI collaboration is disagreement on what "do
 - Simple fact questions, casual chat, looking things up
 
 → [SKILL.md](./requirement-clarifier/SKILL.md)
+
+---
+
+<a id="prd-reference-generator"></a>
+
+### 📄 prd-reference-generator
+
+> *"Give developers a solid 70–80% reference PRD draft first, then shine a questioning lens on every hidden gap and open decision."*
+
+**Built for backend, frontend, and architecture developers: it turns a specific requirement into a practical, review-ready reference PRD draft without replacing final product sign-off.**
+
+By default it outputs the draft directly instead of running a multi-round interview first — filling incomplete spots with simple, explicit assumptions upfront and only asking 1–2 questions when the core objects or business goal cannot be inferred at all. Every rule, exception branch, or example added by the model is tagged `【参考建议】` (reference suggestion), while unresolved items that materially alter behavior or scope are tagged `【待确认】` (to be confirmed), separating business decisions from engineering design choices.
+
+**Requirement Questioning Lens & 4-part output**
+
+Before finalizing, it applies a domain-agnostic Requirement Questioning Lens: an **Object–Action–Relation–Touchpoint** breakdown, a scan across 10 perturbation dimensions (empty/missing, validity, timing/order, failure/interruption, concurrency/conflict, permissions/visibility, legacy data after state changes, undo/recovery, system boundaries, and change cost — keeping only matched dimensions), plus role walkthroughs and 2–3 verifiable acceptance examples. Output always follows four sections:
+1. **Reference draft note + key assumptions**
+2. **Reference PRD body** (sections scale with requirement complexity)
+3. **Requirement Questioning Lens** (object/relation overview, perturbation findings with destinations, walkthrough & examples)
+4. **Developer Comparison Summary** (table categorized into *Confirm before dev*, *Suggested addition*, and *Engineering design item*)
+
+**How to trigger** (Chinese)
+
+```text
+帮我根据这个需求写一份参考 PRD 草稿
+用 prd-reference-generator 梳理一下这个需求的业务边界和异常场景
+对照这份需求做一次需求评审对照，列出待确认问题
+```
+
+**Good for**
+
+- Developers turning a one-line ask or rough notes into a reviewable reference PRD with clear boundaries and edge cases
+- Surfacing implicit assumptions, concurrency/permission/state-transition gaps, and product sign-off questions before coding
+- Distinguishing product decisions from internal engineering design choices
+
+**Not good for**
+
+- Final, binding product sign-off (model additions are strictly reference suggestions)
+- Requests that still lack any core object, primary scenario, or target role (clarify first with `requirement-clarifier`)
+
+→ [SKILL.md](./prd-reference-generator/SKILL.md)
 
 ---
 
